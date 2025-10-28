@@ -1,4 +1,5 @@
 const { DoubleNode, DoubleLinkedList, LinkedList } = require("./linkedList");
+const Stack = require("./stack");
 
 /**    REGULAR QUEUE CLASS      */
 class Queue {
@@ -86,7 +87,56 @@ class HistoryQueue {
   }
 }
 
-/** FOR NORMAL QUEUE */
+/**    REVERSE A STRING      */
+
+class StringReverse {
+  constructor(val) {
+    this._stack = new Stack();
+    this.word = val;
+  }
+
+  reverse() {
+    for (const char of this.word) this._stack.push(char);
+
+    const chars = [];
+    while (!this._stack.isEmpty()) {
+      chars.push(this._stack.pop());
+    }
+    return chars.join("");
+  }
+}
+
+/**    BALANCED BRACKETS      */
+class BalancedBrackets {
+  constructor(val) {
+    this._stack = new Stack();
+    this.string = val;
+    this.validPairs = {
+      "(": ")",
+      "{": "}",
+      "[": "]",
+    };
+  }
+
+  isBalanced() {
+    for (const char of this.string) {
+      if (this.validPairs[char]) {
+        this._stack.push(char);
+      } else if ([")", "}", "]"].includes(char)) {
+        if (this._stack.isEmpty()) {
+          return false;
+        }
+        const top = this._stack.pop();
+        if (this.validPairs[top] != char) {
+          return false;
+        }
+      }
+    }
+    return this._stack.isEmpty();
+  }
+}
+
+/** ================= FOR NORMAL QUEUE ================= */
 // let queue = new Queue();
 // console.log("created queue");
 
@@ -109,7 +159,7 @@ class HistoryQueue {
 // empty = queue.isEmpty();
 // console.log(`list empty after dequeue: ${empty}`);
 
-/** FOR HISTORY QUEUE */
+/** ================= FOR HISTORY QUEUE ================= */
 // const history = new HistoryQueue();
 
 // history.addSite("google.com");
@@ -130,3 +180,26 @@ class HistoryQueue {
 // console.log(`added site: ${history.getCurrentSite()}`);
 
 // console.log(`go to site 2: ${history.goBackward()}`);
+
+/** ================= FOR HISTORY QUEUE ================= */
+// const word = "hello";
+
+// const reverse = new StringReverse(word);
+// console.log(`Reversed '${word}' to '${reverse.reverse()}'`);
+
+/** ================= FOR BALANCE BRACKET ================= */
+
+let newBalance = new BalancedBrackets("{hello");
+console.log(newBalance.isBalanced());
+
+let newBalance2 = new BalancedBrackets("{hello}");
+console.log(newBalance2.isBalanced());
+
+let newBalance3 = new BalancedBrackets("{{{{hello");
+console.log(newBalance3.isBalanced());
+
+let newBalance4 = new BalancedBrackets("[{hello}}]");
+console.log(newBalance4.isBalanced());
+
+let newBalance5 = new BalancedBrackets("[{((hello))}]");
+console.log(newBalance5.isBalanced());
